@@ -1,47 +1,92 @@
-# Room Allocator 🎓
+# 🎓 Room Allocator (College Exam Seat Planner)
 
-An automated classroom allocation system for college exams. Built as a technical assignment to demonstrate greedy optimization and modern React development.
+[![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)](https://react.dev/)
+[![Vite](https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white)](https://vitejs.dev/)
+[![Lucide](https://img.shields.io/badge/Lucide-Icons-FF69B4?style=for-the-badge)](https://lucide.dev/)
+
+**Room Allocator** is a professional web application designed to help educational institutions manage exam seating efficiently. It features a smart, greedy allocation algorithm that minimizes room count while prioritizing lower floors for student convenience.
+
+---
 
 ## 🚀 Live Demo
-[Insert Link Here e.g. https://nipuunjainn.github.io/RoomAllocater]
+**GitHub Pages / Vercel**: [https://nipuunjainn.github.io/RoomAllocater](https://nipuunjainn.github.io/RoomAllocater)
 
-## ✨ Features
-- **Classroom Management**: Add and view classrooms with Room ID, Capacity, Floor Number, and Washroom Proximity.
-- **Smart Allocation**: Automatically calculates the minimum number of rooms needed for a given student count.
-- **Flexible Greedy Logic**: Prioritizes minimum room count while favoring lower floors and specific capacity matches.
-- **Premium UI**: Sleek, Ocean-themed dashboard with Lucide React icons.
-- **Persistence**: Data stays saved in your browser's local storage.
+---
 
-## 🧠 Allocation Logic
-The application uses an optimized **Flexible Greedy Algorithm**:
-1. **Single Room Check**: First, it checks if any single room can hold the remaining students. If several can, it **prioritizes the one on the lowest floor**.
-2. **Efficiency Strategy**: If no single room works, it selects the largest available rooms to **minimize the total room count**, while still favoring lower floors for rooms of equal size.
-3. **Distribution**: Clearly displays exactly how many students are allocated to each specific room.
+## ✨ Key Features
+
+- **📊 Management Dashboard**: Real-time stats showing total classroom capacity and inventory.
+- **🧩 Smart Allocation**: Efficiently assigns students to rooms based on capacity and floor proximity.
+- **🛡️ Data Persistence**: Automatic saving to Browser LocalStorage — no data loss on refresh.
+- **🎨 Premium UI**: A modern, glassmorphic "Ocean Dark" theme with Lucide React icons.
+- **🚿 Detail-Oriented**: Support for "Washroom Proximity" and floor-level tracking.
+- **📱 Responsive Design**: Fully optimized for mobile, tablet, and desktop viewports.
+
+---
+
+## 🧠 Smart Allocation Logic
+
+The core of the application is a **Flexible Greedy Strategy** (found in `src/utils/allocationLogic.js`):
+
+1.  **Efficiency Phase**: The system sorts classrooms to find the minimum number of rooms required for a given student count.
+2.  **Floor-First Phase**: For any given capacity requirement, the system prioritizes rooms on the **lower floors** (`floorNo` ascending).
+3.  **Combination Logic**: If a single room isn't large enough, it strategically combines the largest available rooms to keep the logistical footprint small.
+4.  **Verification**: Validates input counts against total system capacity before attempting allocation.
+
+---
 
 ## 🛠️ Tech Stack
-- **Frontend**: React 18 (Vite)
-- **Icons**: Lucide React
-- **Styling**: Vanilla CSS (CSS Variables, Flexbox/Grid, Glassmorphism)
-- **Storage**: Browser LocalStorage
+
+- **Framework**: `React 18` (via Vite)
+- **Icons**: `Lucide React`
+- **Logic**: Custom Greedy Optimization (JavaScript)
+- **Styling**: Vanilla CSS (CSS Variables, Glassmorphism, Modern Flex/Grid)
+- **Deployment**: `gh-pages` / `vercel`
+
+---
+
+## 📂 Project Structure
+
+```text
+├── src/
+│   ├── components/
+│   │   ├── AllocationPanel.jsx    # Calculation & Results display
+│   │   ├── ClassroomForm.jsx      # Entry form for new rooms
+│   │   └── ClassroomList.jsx      # Data table view
+│   ├── utils/
+│   │   └── allocationLogic.js     # The Greedy Allocation Algorithm
+│   ├── App.jsx                    # Root orchestrator & Sidebar navigation
+│   └── index.css                  # Global design system & theme
+├── README.md                      # Documentation
+└── package.json                   # Dependencies
+```
+
+---
 
 ## ⚙️ Local Setup
-1. Clone the repository:
+
+1. **Clone the repo**:
    ```bash
    git clone https://github.com/nipuunjainn/RoomAllocater.git
    ```
-2. Install dependencies:
+
+2. **Install dependencies**:
    ```bash
    npm install
    ```
-3. Run development server:
+
+3. **Launch Dev Server**:
    ```bash
    npm run dev
    ```
-4. Build for production:
-   ```bash
-   npm run build
-   ```
+
+---
 
 ## 📝 Submission Assets
+
 - **Git Commit Plan**: See [COMMIT_PLAN.md](./COMMIT_PLAN.md)
 - **Demo Script**: See [DEMO_SCRIPT.md](./DEMO_SCRIPT.md)
+
+---
+
+Developed with ❤️ for the College Exam Seat Planner Assignment.
