@@ -9,7 +9,7 @@
 ---
 
 ## 🚀 Live Demo
-**GitHub Pages**: [https://nipuunjainn.github.io/RoomAllocater](https://nipuunjainn.github.io/RoomAllocater)
+**Live Deployment**: [https://room-allocater.vercel.app/](https://room-allocater.vercel.app/)
 
 ---
 
